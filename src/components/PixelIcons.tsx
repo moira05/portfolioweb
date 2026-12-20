@@ -3,16 +3,13 @@
 import { useEffect, useRef } from "react";
 import styles from "./PixelIcons.module.css";
 import { PIXEL_GRIDS } from "@/data/pixelGrids";
-import { ICON_PHRASES } from "@/data/iconPhrases";
+import { ICON_PHRASES, type IconPhrase } from "@/data/iconPhrases";
 
 // ── Constants ──────────────────────────────────────────────────────────────
 const INK = "#14142b";
 const GRID_SIZE = 21;
 const HEART_GRID = [".##.##.", "#######", "#######", ".#####.", "..###..", "...#..."];
 const HEART_COLORS = ["#ff5c8a", "#e8426b", "#ff8fb0"];
-
-const HELADO_IDX  = ICON_PHRASES.findIndex(p => p.key === "helado");
-const ESTRELLA_IDX = ICON_PHRASES.findIndex(p => p.key === "estrella");
 
 interface HeartParticle {
   x: number; y: number;
@@ -25,7 +22,12 @@ interface HeartParticle {
 }
 
 // ── Component ──────────────────────────────────────────────────────────────
-export default function PixelIcons() {
+interface Props {
+  /** Icons to show. Defaults to the home set. */
+  items?: IconPhrase[];
+}
+
+export default function PixelIcons({ items = ICON_PHRASES }: Props) {
   const wrapRefs   = useRef<(HTMLDivElement   | null)[]>([]);
   const btnRefs    = useRef<(HTMLButtonElement | null)[]>([]);
   const canvasRefs = useRef<(HTMLCanvasElement | null)[]>([]);
@@ -39,12 +41,15 @@ export default function PixelIcons() {
     const cellCss = () => window.innerWidth <= 900 ? 4.4 : 6;
 
     // ── Per-icon mutable state (not React state — no re-renders needed) ──
-    const st = ICON_PHRASES.map(() => ({
+    const st = items.map(() => ({
       jumping: false,
       locked: false,
       tipTimer: undefined as ReturnType<typeof setTimeout> | undefined,
     }));
     let kissBusy = false;
+    const HELADO_IDX   = items.findIndex(p => p.key === "helado");
+    const ESTRELLA_IDX = items.findIndex(p => p.key === "estrella");
+    const canKiss      = HELADO_IDX >= 0 && ESTRELLA_IDX >= 0;
 
     // ── Hearts canvas ──────────────────────────────────────────────────────
     let heartsList: HeartParticle[] = [];
@@ -114,7 +119,7 @@ export default function PixelIcons() {
       const cd = Math.max(2, Math.round(cellCss() * dpr()));
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = INK;
-      const grid = PIXEL_GRIDS[ICON_PHRASES[i].key];
+      const grid = PIXEL_GRIDS[items[i].key];
       grid.forEach((row, j) => {
         [...row].forEach((c, k) => {
           if (c === "#") ctx.fillRect(k * cd, j * cd, cd, cd);
@@ -168,7 +173,7 @@ export default function PixelIcons() {
       tip.classList.remove(styles.show);
       setTimeout(() => {
         if (tip && !tip.classList.contains(styles.show)) {
-          tip.textContent = ICON_PHRASES[i].phrase;
+          tip.textContent = items[i].phrase;
         }
       }, 250);
     }
@@ -280,7 +285,7 @@ export default function PixelIcons() {
     // ── Init each icon ─────────────────────────────────────────────────────
     const cleanups: (() => void)[] = [];
 
-    ICON_PHRASES.forEach((item, i) => {
+    items.forEach((item, i) => {
       if (!reduce) wrapRefs.current[i]?.classList.add(styles.live);
       resizeIcon(i);
 
@@ -298,7 +303,10 @@ export default function PixelIcons() {
       const onFocus = () => { hop(i); say(i); };
       const onLeave = () => { if (!isTouch) hush(i); };
       const onBlur  = () => hush(i);
-      const onClick = () => { item.key === "helado" ? kiss() : jump(i); };
+      const onClick = () => {
+        if (canKiss && item.key === "helado") kiss();
+        else jump(i);
+      };
 
       btn.addEventListener("mouseenter", onEnter);
       btn.addEventListener("focus",      onFocus);
@@ -317,7 +325,7 @@ export default function PixelIcons() {
 
     // ── Resize ─────────────────────────────────────────────────────────────
     function handleResize() {
-      ICON_PHRASES.forEach((_, i) => resizeIcon(i));
+      items.forEach((_, i) => resizeIcon(i));
       fitHearts();
     }
     window.addEventListener("resize", handleResize);
@@ -329,12 +337,12 @@ export default function PixelIcons() {
       st.forEach(s => clearTimeout(s.tipTimer));
       cleanups.forEach(fn => fn());
     };
-  }, []);
+  }, [items]);
 
   return (
     <>
       <div className={styles.icons}>
-        {ICON_PHRASES.map((item, i) => (
+        {items.map((item, i) => (
           <div
             key={item.key}
             ref={el => { wrapRefs.current[i] = el; }}
