@@ -10,6 +10,7 @@ interface NavLink {
   href: string;
   sectionId: string | null;
   external: boolean;
+  cta?: boolean;
 }
 
 const NAV_LINKS: NavLink[] = [
@@ -17,6 +18,15 @@ const NAV_LINKS: NavLink[] = [
   { label: "Sobre mí",     href: "/sobre-mi",                     sectionId: null,        external: false },
   { label: "AI",           href: "/ai",                           sectionId: null,        external: false },
   { label: "Pensamientos", href: "https://medium.com/@moirixand", sectionId: null,        external: true  },
+];
+
+// Landing /ecommerce: anclas a sus secciones
+const ECOMMERCE_LINKS: NavLink[] = [
+  { label: "Problemas",    href: "/ecommerce#problemas",          sectionId: "problemas",          external: false },
+  { label: "Servicios",    href: "/ecommerce#servicios",          sectionId: "servicios",          external: false },
+  { label: "Cómo trabajo", href: "/ecommerce#metodologia",        sectionId: "metodologia",        external: false },
+  { label: "Portfolio",    href: "/#proyectos",                   sectionId: null,                 external: true  },
+  { label: "Hablemos",     href: "/ecommerce#contacto-ecommerce", sectionId: "contacto-ecommerce", external: false, cta: true },
 ];
 
 function ExternalArrow() {
@@ -30,6 +40,7 @@ function ExternalArrow() {
 
 function NavbarInner() {
   const pathname = usePathname();
+  const links = pathname === "/ecommerce" ? ECOMMERCE_LINKS : NAV_LINKS;
   const [scrolled,       setScrolled]       = useState(false);
   const [activeSection,  setActiveSection]  = useState<string | null>(null);
   const [menuOpen,       setMenuOpen]        = useState(false);
@@ -46,7 +57,7 @@ function NavbarInner() {
 
   /* ── IntersectionObserver for active section ──────────────────────────── */
   useEffect(() => {
-    const ids = NAV_LINKS.map(l => l.sectionId).filter(Boolean) as string[];
+    const ids = links.map(l => l.sectionId).filter(Boolean) as string[];
     const observers: IntersectionObserver[] = [];
     ids.forEach(id => {
       const el = document.getElementById(id);
@@ -59,7 +70,7 @@ function NavbarInner() {
       observers.push(obs);
     });
     return () => observers.forEach(o => o.disconnect());
-  }, []);
+  }, [links]);
 
   /* ── Block body scroll when overlay open ─────────────────────────────── */
   useEffect(() => {
@@ -165,7 +176,7 @@ function NavbarInner() {
 
             {/* Desktop links */}
             <ul className="nav-desktop" style={{ listStyle: "none", alignItems: "center", gap: 4 }}>
-              {NAV_LINKS.map(link => (
+              {links.map(link => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
@@ -175,9 +186,11 @@ function NavbarInner() {
                       : {})}
                     {...(link.label === "Pensamientos"
                       ? { "aria-label": "Pensamientos (abre Medium en una pestaña nueva)" }
-                      : {})}
+                      : link.external
+                        ? { "aria-label": `${link.label} (abre en una pestaña nueva)` }
+                        : {})}
                     aria-current={isActive(link) ? "page" : undefined}
-                    className="nav-link"
+                    className={link.cta ? "nav-link ml-2 !bg-[#14142b] !text-white hover:opacity-85" : "nav-link"}
                   >
                     {link.label}
                     {link.external && <ExternalArrow />}
@@ -239,7 +252,7 @@ function NavbarInner() {
         }}
       >
         <div className="container-layout">
-          {NAV_LINKS.map(link => (
+          {links.map(link => (
             <div key={link.label} style={{ borderBottom: "1px solid var(--line)" }}>
               <Link
                 href={link.href}
@@ -249,7 +262,9 @@ function NavbarInner() {
                   : {})}
                 {...(link.label === "Pensamientos"
                   ? { "aria-label": "Pensamientos (abre Medium en una pestaña nueva)" }
-                  : {})}
+                  : link.external
+                    ? { "aria-label": `${link.label} (abre en una pestaña nueva)` }
+                    : {})}
                 aria-current={isActive(link) ? "page" : undefined}
                 className="nav-overlay-link"
               >
