@@ -131,10 +131,8 @@ export default function ProjectCard({ project, large = false }: Props) {
 
   if (!isPublished) {
     return (
-      <div
-        className="relative cursor-default opacity-[0.82] transition-opacity hover:opacity-100"
-        {...hoverHandlers}
-      >
+      // Sin efecto de hover: no se puede abrir, así que no tiene que parecer clickeable.
+      <div className="relative h-full cursor-default opacity-[0.82]" aria-disabled="true">
         {content}
       </div>
     );
