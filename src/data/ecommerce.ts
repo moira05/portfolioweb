@@ -108,5 +108,5 @@ export const IA = {
     { antes: "Escribir cada descripción de producto desde cero.", despues: "Textos en minutos, con el tono de tu marca." },
     { antes: "Pedidos y presupuestos anotados por todos lados.", despues: "Todo en un lugar, con seguimiento." },
   ],
-  cta: "Contame qué te come el tiempo",
+  cta: "Hablemos de tus tareas",
 };
