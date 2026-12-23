@@ -25,7 +25,7 @@ const ECOMMERCE_LINKS: NavLink[] = [
   { label: "Problemas",    href: "/ecommerce#problemas",          sectionId: "problemas",          external: false },
   { label: "Servicios",    href: "/ecommerce#servicios",          sectionId: "servicios",          external: false },
   { label: "Cómo trabajo", href: "/ecommerce#metodologia",        sectionId: "metodologia",        external: false },
-  { label: "Portfolio",    href: "/#proyectos",                   sectionId: null,                 external: true  },
+  { label: "Mis proyectos", href: "/#proyectos",                   sectionId: null,                 external: true  },
   { label: "Hablemos",     href: "/ecommerce#contacto-ecommerce", sectionId: "contacto-ecommerce", external: false, cta: true },
 ];
 
@@ -40,7 +40,8 @@ function ExternalArrow() {
 
 function NavbarInner() {
   const pathname = usePathname();
-  const links = pathname === "/ecommerce" ? ECOMMERCE_LINKS : NAV_LINKS;
+  const isLanding = pathname === "/ecommerce";
+  const links = isLanding ? ECOMMERCE_LINKS : NAV_LINKS;
   const [scrolled,       setScrolled]       = useState(false);
   const [activeSection,  setActiveSection]  = useState<string | null>(null);
   const [menuOpen,       setMenuOpen]        = useState(false);
@@ -190,7 +191,7 @@ function NavbarInner() {
                         ? { "aria-label": `${link.label} (abre en una pestaña nueva)` }
                         : {})}
                     aria-current={isActive(link) ? "page" : undefined}
-                    className={link.cta ? "nav-link ml-2 !bg-[#14142b] !text-white hover:opacity-85" : "nav-link"}
+                    className={`nav-link ${isLanding ? "max-[900px]:!text-[13px]" : ""} ${isLanding && !link.cta ? "max-[900px]:!px-[6px]" : ""} ${link.cta ? "ml-2 max-[900px]:!px-3 !bg-[#14142b] !text-white hover:opacity-85" : ""}`}
                   >
                     {link.label}
                     {link.external && <ExternalArrow />}

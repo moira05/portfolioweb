@@ -12,7 +12,7 @@ export const HERO = {
   lead: "Diseño y mejoro tiendas online.",
   leadStrong: "Recorro tu tienda como lo haría una clienta para encontrar dónde se traba la compra y qué cambiar para que comprar sea más fácil.",
   cta: "Hablemos de tu tienda",
-  secondary: "Ver mi portfolio",
+  secondary: "Ver mis proyectos",
 };
 
 export const PROBLEMAS = {
@@ -41,18 +41,18 @@ export const SERVICIOS = {
       bullets: [
         "Charlamos: qué vendés, qué objetivos no estás logrando y qué sentís que no funciona.",
         "Recorro el camino de compra, del inicio al pago, en celular y en compu: cada paso tiene un objetivo y reviso si se cumple.",
-        "Si tenés estadísticas, vemos en qué paso se va la gente.",
-        "Te llevás las oportunidades priorizadas: qué cambiar, por qué y cómo vamos a saber si funcionó.",
+        "Si tenés estadísticas, reviso en qué paso se va la gente.",
+        "Te llevás las oportunidades priorizadas: qué cambiar, por qué y cómo vas a saber si funcionó.",
       ],
     },
     {
       name: "Mejoras a tu tienda",
       tagline: "Del diagnóstico a los cambios hechos.",
       bullets: [
-        "Diseño las soluciones para las oportunidades que priorizamos.",
+        "Diseño las soluciones para las oportunidades priorizadas.",
         "Las implemento en tu tienda, o te dejo una guía paso a paso para que lo hagas vos.",
-        "Medimos si funcionaron, comparando antes y después.",
-        "Si querés, seguimos midiendo y ajustando mes a mes.",
+        "Mido si funcionaron, comparando antes y después.",
+        "Si querés, sigo midiendo y ajustando mes a mes.",
       ],
     },
     {
@@ -76,8 +76,8 @@ export const METODOLOGIA = {
   steps: [
     { name: "Entender", text: "Tu negocio, tus objetivos y lo que sentís que no está funcionando." },
     { name: "Analizar", text: "Recorro la tienda como una clienta: desde el celular, buscando productos, leyendo las fichas y llegando hasta el pago." },
-    { name: "Priorizar", text: "Cruzo lo que me contaste con lo que encontré, ordeno las mejoras por impacto y esfuerzo y acordamos cómo medir si funcionan." },
-    { name: "Mejorar", text: "Diseño e implemento los cambios. Después medimos si funcionaron y, si querés, seguimos ajustando." },
+    { name: "Priorizar", text: "Cruzo lo que me contaste con lo que encontré, ordeno las mejoras por impacto y esfuerzo y te propongo cómo medir si funcionan." },
+    { name: "Mejorar", text: "Diseño e implemento los cambios. Después mido si funcionaron y, si querés, sigo ajustando." },
   ],
 };
 
