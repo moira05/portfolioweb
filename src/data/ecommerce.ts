@@ -93,7 +93,8 @@ export const SOBRE_MI = {
 };
 
 export const CONTACTO = {
-  title: "¿Vemos qué le pasa a tu tienda?",
+  title: "¿Vemos qué le pasa",
+  titleAccent: "a tu tienda?",
   text: "Contame qué vendés y qué sentís que no está funcionando. Te respondo yo.",
   cta: "Escribime por WhatsApp",
 };

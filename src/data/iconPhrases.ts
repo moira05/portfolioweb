@@ -24,3 +24,8 @@ export const ECOMMERCE_ICON_PHRASES: IconPhrase[] = [
   { key: "local",   label: "Local",               phrase: "Abierto las 24 horas" },
   { key: "corazon", label: "Corazón",             phrase: "Guardado en favoritos" },
 ];
+
+// Cierre de /ecommerce
+export const ECOMMERCE_CIERRE_ICON: IconPhrase[] = [
+  { key: "chat", label: "Globo de chat", phrase: "Contame, te leo" },
+];
